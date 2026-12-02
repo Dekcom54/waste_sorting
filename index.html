@@ -1493,13 +1493,13 @@
 
                     <!-- Animated Closing Lid Overlay when Matched! -->
                     ${isClosed ? `
-                        <div class="absolute top-1 inset-x-0 z-10 pointer-events-none flex justify-center">
-                            <div class="bin-lid-closed ${pair.pairId === 5 ? 'w-[74px] sm:w-[86px]' : 'w-[66px] sm:w-[76px]'} flex flex-col items-center">
-                                <div class="w-5 sm:w-6 h-1.5 rounded-t-md border border-black/15 shadow-2xs" style="background:${pair.lidMain};"></div>
-                                <div class="w-full h-2.5 sm:h-3 rounded-t-lg border border-black/20 shadow-sm flex items-center justify-center" style="background:${pair.lidMain};">
-                                    <div class="w-3/4 h-0.5 rounded-full opacity-55" style="background:${pair.lidLight};"></div>
+                        <div class="absolute ${pair.pairId === 5 ? 'top-[4px] sm:top-[5px]' : 'top-[6px] sm:top-[7px]'} inset-x-0 z-10 pointer-events-none flex justify-center">
+                            <div class="bin-lid-closed ${pair.pairId === 5 ? 'w-[70px] sm:w-[80px]' : 'w-[56px] sm:w-[64px]'} flex flex-col items-center">
+                                <div class="w-4 sm:w-5 h-1 rounded-t-sm border border-black/15 shadow-2xs" style="background:${pair.lidMain};"></div>
+                                <div class="w-[96%] h-2 sm:h-2.5 rounded-t-md border border-black/20 shadow-2xs flex items-center justify-center" style="background:${pair.lidMain};">
+                                    <div class="w-3/4 h-[1.5px] rounded-full opacity-55" style="background:${pair.lidLight};"></div>
                                 </div>
-                                <div class="w-[105%] h-1.5 rounded-full shadow-sm" style="background:${pair.lidDark};"></div>
+                                <div class="w-full h-[3px] sm:h-1 rounded-full shadow-xs" style="background:${pair.lidDark};"></div>
                             </div>
                         </div>
                         <div class="absolute bottom-1.5 inset-x-1.5 py-0.5 px-2 rounded-full bg-emerald-600/95 text-white text-[10px] sm:text-xs font-extrabold flex items-center justify-center gap-1 shadow-md pointer-events-none">
