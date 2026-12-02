@@ -321,14 +321,6 @@
                 </div>
             </div>
 
-            <!-- Bottom Light-Gray 4-Column Feature Strip with Crimson Line Icons (Matches Reference Bottom Strip) -->
-            <div class="bg-[#F2F2F2] px-4 sm:px-8 py-6 border-t border-neutral-200">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                    <div class="flex flex-col items-center p-2">
-                        <div class="w-12 h-12 rounded-full border-2 border-[#B71C1C] text-[#B71C1C] flex items-center justify-center text-lg mb-2 bg-white shadow-2xs">
-                            <i class="fa-solid fa-qrcode"></i>
-                        </div>
-                        <div class="text-xs sm:text-sm font-bold text-[#2B2825]">สแกน QR เข้าเล่น</div>
             <!-- Bottom Light-Gray 3-Column Feature Strip with Crimson Line Icons -->
             <div class="bg-[#F2F2F2] px-4 sm:px-8 py-6 border-t border-neutral-200">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
@@ -1161,18 +1153,6 @@
                 previewEl.innerHTML = `
                     <i class="fa-solid fa-spinner fa-spin text-[#B71C1C] text-sm shrink-0"></i>
                     <span>กำลังโหลดรายชื่อพนักงาน...</span>
-                `;
-                return;
-            }
-
-            if (fallbackWrap) fallbackWrap.classList.add('hidden');
-
-            if (employeeStore.status === 'loading' || employeeStore.status === 'idle') {
-                playerState.lookedUpEmployee = null;
-                previewEl.className = 'mt-2 p-2.5 sm:p-3 rounded-2xl bg-[#F2F2F2] border border-neutral-300 text-xs text-neutral-600 flex items-center gap-2.5';
-                previewEl.innerHTML = `
-                    <i class="fa-solid fa-spinner fa-spin text-[#B71C1C] text-sm shrink-0"></i>
-                    <span>กำลังโหลดรายชื่อพนักงานจาก Google Sheet...</span>
                 `;
                 return;
             }
