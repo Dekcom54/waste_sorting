@@ -49,29 +49,65 @@
             pointer-events: none;
         }
 
-        /* Spin & Shuffle Animation when Round Starts */
-        @keyframes spin-shuffle-cw {
-            0% { transform: scale(1) rotate(0deg); filter: blur(0px); }
-            25% { transform: scale(0.78) rotate(190deg); filter: blur(1.5px); }
-            55% { transform: scale(1.06) rotate(520deg); filter: blur(1px); }
-            85% { transform: scale(0.94) rotate(705deg); filter: blur(0px); }
-            100% { transform: scale(1) rotate(720deg); filter: blur(0px); }
+        /* Face-Down Card Pattern (คว่ำภาพไว้ก่อนเริ่มเกม) */
+        .card-back-studio {
+            background: linear-gradient(135deg, #1E1C1A 0%, #2F2B28 50%, #23201E 100%);
+            position: relative;
         }
 
-        @keyframes spin-shuffle-ccw {
-            0% { transform: scale(1) rotate(0deg); filter: blur(0px); }
-            25% { transform: scale(0.8) rotate(-190deg); filter: blur(1.5px); }
-            55% { transform: scale(1.06) rotate(-520deg); filter: blur(1px); }
-            85% { transform: scale(0.94) rotate(-705deg); filter: blur(0px); }
-            100% { transform: scale(1) rotate(-720deg); filter: blur(0px); }
+        .card-back-studio::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(183, 28, 28, 0.25) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            pointer-events: none;
         }
 
-        .animate-spin-cw {
-            animation: spin-shuffle-cw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        /* Swirl & Flip Animation when Round Starts (หงายภาพ + วนๆรูปคละกัน) */
+        @keyframes swirl-vortex-cw {
+            0% { transform: scale(0.75) rotateY(180deg) rotate(0deg) translate(0px, 0px); opacity: 0.7; }
+            25% { transform: scale(0.88) rotateY(90deg) rotate(180deg) translate(16px, -12px); opacity: 0.95; }
+            55% { transform: scale(1.05) rotateY(0deg) rotate(480deg) translate(-16px, 12px); opacity: 1; }
+            82% { transform: scale(0.96) rotateY(0deg) rotate(690deg) translate(6px, -4px); opacity: 1; }
+            100% { transform: scale(1) rotateY(0deg) rotate(720deg) translate(0px, 0px); opacity: 1; }
         }
 
-        .animate-spin-ccw {
-            animation: spin-shuffle-ccw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        @keyframes swirl-vortex-ccw {
+            0% { transform: scale(0.75) rotateY(-180deg) rotate(0deg) translate(0px, 0px); opacity: 0.7; }
+            25% { transform: scale(0.88) rotateY(-90deg) rotate(-180deg) translate(-16px, 12px); opacity: 0.95; }
+            55% { transform: scale(1.05) rotateY(0deg) rotate(-480deg) translate(16px, -12px); opacity: 1; }
+            82% { transform: scale(0.96) rotateY(0deg) rotate(-690deg) translate(-6px, 4px); opacity: 1; }
+            100% { transform: scale(1) rotateY(0deg) rotate(-720deg) translate(0px, 0px); opacity: 1; }
+        }
+
+        .animate-swirl-cw {
+            animation: swirl-vortex-cw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-swirl-ccw {
+            animation: swirl-vortex-ccw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Crop top diamond logo from tall portrait pic2/pic4/pic6/pic8 so it displays HUGE */
+        .cropped-diamond-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .cropped-diamond-viewport img {
+            position: absolute;
+            top: 2%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96%;
+            height: 222%;
+            max-width: none;
+            object-fit: contain;
+            object-position: top center;
         }
 
         /* Trash Bin Lid Closing Animation */
@@ -599,8 +635,8 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <div id="player-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-neutral-200">
-                        <i class="fa-solid fa-hourglass-half animate-spin"></i>
-                        <span>รอผู้ควบคุมเกมกดเริ่ม...</span>
+                        <i class="fa-solid fa-eye-slash text-rose-300"></i>
+                        <span>คว่ำภาพไว้ — รอผู้ควบคุมกดเริ่ม...</span>
                     </div>
                     <span id="player-timer-text" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1F1D1B] border border-white/15 font-mono font-bold text-rose-300">
                         <i class="fa-regular fa-clock"></i>
@@ -717,22 +753,27 @@
             <div class="px-4 py-3 bg-[#1F1D1B] flex items-center justify-between border-b border-neutral-700">
                 <div class="flex items-center gap-2 text-xs font-bold text-rose-300">
                     <i class="fa-solid fa-mobile-screen"></i>
-                    <span>จำลองมือถือ (หมุนคละ & ลากลงถังขยะ)</span>
+                    <span>จำลองมือถือ (คว่ำภาพ & วนๆรูปคละ)</span>
                 </div>
                 <button onclick="closeModal('modal-simulator')" class="text-neutral-300 hover:text-white cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
             <div class="p-3 text-center flex flex-col items-center overflow-y-auto flex-1">
-                <p class="text-[11px] text-neutral-300 mb-2">ลองลากป้ายข้อความไปใส่ในถังขยะ (ถูก = ฝาปิดลงมา, ผิด = เด้งกลับ)</p>
+                <p class="text-[11px] text-neutral-300 mb-2">คว่ำภาพไว้ก่อน กดปุ่มด้านล่างเพื่อวนๆรูปเปิดขึ้น แล้วลากลงถังขยะ</p>
 
                 <div id="sim-sorting-board" class="w-full flex flex-col gap-2 mb-3">
                     <!-- Rendered dynamically -->
                 </div>
 
-                <button onclick="triggerSimSpinShuffle()" class="w-full py-2.5 rounded-full bg-[#B71C1C] hover:bg-[#961515] text-white font-bold text-xs cursor-pointer">
-                    <i class="fa-solid fa-arrows-spin mr-1"></i> หมุนคละตำแหน่งใหม่ (รีเซ็ตฝาถัง)
-                </button>
+                <div class="grid grid-cols-2 gap-2 w-full">
+                    <button onclick="resetSimFaceDown()" class="py-2.5 rounded-full bg-neutral-700 hover:bg-neutral-600 text-white font-bold text-xs cursor-pointer">
+                        <i class="fa-solid fa-eye-slash mr-1"></i> คว่ำภาพไว้ก่อน
+                    </button>
+                    <button onclick="triggerSimSpinShuffle()" class="py-2.5 rounded-full bg-[#B71C1C] hover:bg-[#961515] text-white font-bold text-xs cursor-pointer">
+                        <i class="fa-solid fa-arrows-spin mr-1"></i> วนๆรูปเปิดป้าย
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -931,7 +972,6 @@
             loadPromise: null
         };
 
-        // Active Pointer Dragging Context (Shared between Player & Simulator)
         const dragCtx = {
             active: false,
             mode: 'player', // 'player' | 'sim'
@@ -1164,9 +1204,9 @@
 
             if (employeeStore.status === 'loading' || employeeStore.status === 'idle') {
                 playerState.lookedUpEmployee = null;
-                previewEl.className = 'mt-2 p-2.5 sm:p-3 rounded-2xl bg-[#F4F7F0] border border-[#D4E2C4] text-xs text-[#5A6D4A] flex items-center gap-2.5';
+                previewEl.className = 'mt-2 p-2.5 sm:p-3 rounded-2xl bg-[#F2F2F2] border border-neutral-300 text-xs text-neutral-600 flex items-center gap-2.5';
                 previewEl.innerHTML = `
-                    <i class="fa-solid fa-spinner fa-spin text-[#72934C] text-sm shrink-0"></i>
+                    <i class="fa-solid fa-spinner fa-spin text-[#B71C1C] text-sm shrink-0"></i>
                     <span>กำลังโหลดรายชื่อพนักงานจาก Google Sheet...</span>
                 `;
                 return;
@@ -1174,9 +1214,9 @@
 
             if (!trimmed) {
                 playerState.lookedUpEmployee = null;
-                previewEl.className = 'mt-2 p-2.5 sm:p-3 rounded-2xl bg-[#F4F7F0] border border-[#D4E2C4] text-xs text-[#5A6D4A] flex items-center gap-2.5';
+                previewEl.className = 'mt-2 p-2.5 sm:p-3 rounded-2xl bg-[#F2F2F2] border border-neutral-300 text-xs text-neutral-600 flex items-center gap-2.5';
                 previewEl.innerHTML = `
-                    <i class="fa-solid fa-database text-[#72934C] text-sm shrink-0"></i>
+                    <i class="fa-solid fa-database text-[#B71C1C] text-sm shrink-0"></i>
                     <span>พร้อมค้นหารายชื่ออัตโนมัติ (โหลดแล้ว ${employeeStore.totalCount} รายชื่อ)</span>
                 `;
                 return;
@@ -1263,14 +1303,12 @@
                 } else if (type === 'go') {
                     synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n', now);
                 } else if (type === 'match') {
-                    // เสียงปิดฝาถัง + กระดิ่งใสเมื่อแยกขยะถูก
                     synth.triggerAttackRelease('G3', '32n', now);
                     synth.triggerAttackRelease('C5', '16n', now + 0.04);
                     synth.triggerAttackRelease('E5', '16n', now + 0.11);
                     synth.triggerAttackRelease('G5', '16n', now + 0.18);
                     synth.triggerAttackRelease('C6', '4n', now + 0.25);
                 } else if (type === 'wrong') {
-                    // เสียงออดเตือน 2 จังหวะโทนต่ำ ("ตื๊ด-ตื๊ด!") ตอนข้อความเด้งออก
                     const buzzer = errorSynth || synth;
                     buzzer.triggerAttackRelease(['G3', 'Db3'], 0.13, now);
                     buzzer.triggerAttackRelease(['F3', 'B2'], 0.22, now + 0.17);
@@ -1344,7 +1382,6 @@
            =================================================================== */
         function getBinFallbackSVG(pair) {
             if (pair.pairId === 5) {
-                // pic9.jpg: Translucent White Open-Top Liquid Disposal Bin ("Clean living")
                 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" class="w-full h-full">
                     <defs>
                         <linearGradient id="whiteBinBody" x1="0" y1="0" x2="1" y2="0">
@@ -1358,7 +1395,6 @@
                     <ellipse cx="120" cy="264" rx="76" ry="8" fill="#CBD5E1" opacity="0.6"/>
                     <path d="M40,26 Q120,16 200,26 L184,254 Q120,262 56,254 Z" fill="url(#whiteBinBody)" stroke="#CBD5E1" stroke-width="3"/>
                     <path d="M42,28 Q120,38 198,28" fill="none" stroke="#94A3B8" stroke-width="4"/>
-                    <!-- Person throwing liquid drops icon -->
                     <circle cx="132" cy="108" r="8" fill="#0F172A"/>
                     <path d="M110,124 L138,124 L138,162 L130,162 L130,142 L126,142 L126,162 L118,162 L118,132 L104,132 Z" fill="#0F172A"/>
                     <path d="M92,138 L96,162 L110,162 L114,138" fill="none" stroke="#0F172A" stroke-width="3.5"/>
@@ -1369,7 +1405,6 @@
                 </svg>`;
             }
 
-            // pic1, pic3, pic5, pic7: Colored Wheelie Bins
             const centerSymbol = {
                 1: `<circle cx="128" cy="142" r="7" fill="#FFFFFF"/>
                     <path d="M110,155 L134,155 L134,190 L127,190 L127,173 L123,173 L123,190 L116,190 L116,162 L103,162 Z" fill="#FFFFFF"/>
@@ -1389,16 +1424,12 @@
             return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" class="w-full h-full">
                 <rect width="240" height="280" rx="16" fill="#FFFFFF"/>
                 <ellipse cx="120" cy="264" rx="74" ry="8" fill="#CBD5E1" opacity="0.6"/>
-                <!-- Wheels -->
                 <rect x="48" y="196" width="12" height="44" rx="6" fill="#1E293B"/>
                 <rect x="180" y="196" width="12" height="44" rx="6" fill="#1E293B"/>
-                <!-- Bin Body -->
                 <path d="M54,66 L186,66 L174,252 Q120,260 66,252 Z" fill="${pair.binColor}"/>
                 <rect x="86" y="72" width="68" height="176" fill="#FFFFFF" opacity="0.08"/>
-                <!-- Open Rim (Lid closes down when matched!) -->
                 <rect x="46" y="54" width="148" height="14" rx="5" fill="${pair.lidDark}"/>
                 <rect x="52" y="44" width="136" height="12" rx="4" fill="${pair.lidMain}"/>
-                <!-- Label Plaque -->
                 <rect x="76" y="92" width="88" height="24" rx="3" fill="${labelBg}"/>
                 <text x="120" y="109" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14" font-weight="800" fill="${labelText}">${pair.title}</text>
                 ${centerSymbol}
@@ -1407,74 +1438,71 @@
 
         function getTextFallbackSVG(pair) {
             if (pair.pairId === 5) {
-                // pic10.jpg: Bold Black Text "แยกของเหลว: เทน้ำแข็งละลายหรือน้ำกาแฟที่เหลือ"
                 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" class="w-full h-full">
                     <rect width="320" height="220" rx="14" fill="#FFFFFF"/>
                     <text x="160" y="96" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="38" font-weight="800" fill="#0F172A">แยกของเหลว:</text>
                     <text x="160" y="148" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="18" font-weight="700" fill="#1E293B">เทน้ำแข็งละลายหรือน้ำกาแฟที่เหลือ</text>
                 </svg>`;
             }
+            return getDiamondOnlySVG(pair);
+        }
 
+        function getDiamondOnlySVG(pair) {
             const diamondGraphic = {
-                1: `<rect x="-18" y="-14" width="14" height="22" rx="2" fill="#94A3B8"/>
-                    <rect x="2" y="-18" width="16" height="20" rx="2" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
-                    <rect x="-8" y="8" width="22" height="10" rx="2" fill="#CBD5E1"/>`,
-                2: `<circle cx="-10" cy="-6" r="9" fill="#DC2626"/>
-                    <ellipse cx="10" cy="-4" rx="7" ry="11" fill="#16A34A"/>
-                    <path d="M-12,12 Q0,4 14,12" fill="none" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>`,
-                3: `<rect x="-14" y="-16" width="10" height="28" rx="3" fill="#38BDF8"/>
-                    <rect x="2" y="-12" width="10" height="24" rx="2" fill="#94A3B8"/>
-                    <rect x="15" y="-6" width="9" height="18" rx="2" fill="#CBD5E1"/>`,
-                4: `<rect x="-16" y="-8" width="12" height="20" rx="2" fill="#0F172A"/>
-                    <rect x="2" y="-12" width="18" height="14" rx="2" fill="#2563EB"/>
-                    <circle cx="8" cy="12" r="6" fill="#FACC15"/>`
+                1: `<rect x="-22" y="-18" width="18" height="28" rx="3" fill="#64748B"/>
+                    <rect x="2" y="-22" width="20" height="26" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+                    <rect x="-10" y="10" width="28" height="13" rx="3" fill="#94A3B8"/>`,
+                2: `<circle cx="-13" cy="-8" r="12" fill="#DC2626"/>
+                    <ellipse cx="13" cy="-5" rx="9" ry="14" fill="#16A34A"/>
+                    <path d="M-16,15 Q0,5 18,15" fill="none" stroke="#EAB308" stroke-width="6.5" stroke-linecap="round"/>`,
+                3: `<rect x="-18" y="-20" width="13" height="36" rx="4" fill="#0284C7"/>
+                    <rect x="2" y="-15" width="13" height="30" rx="3" fill="#64748B"/>
+                    <rect x="19" y="-8" width="11" height="23" rx="3" fill="#94A3B8"/>`,
+                4: `<rect x="-20" y="-10" width="15" height="25" rx="3" fill="#0F172A"/>
+                    <rect x="2" y="-15" width="22" height="18" rx="3" fill="#2563EB"/>
+                    <circle cx="10" cy="15" r="8" fill="#EAB308"/>`
             }[pair.pairId] || '';
 
-            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" class="w-full h-full">
-                <rect width="320" height="220" rx="14" fill="#FFFFFF"/>
-                <!-- Top Diamond Hazard/Category Sign -->
-                <g transform="translate(160, 56)">
-                    <polygon points="0,-42 42,0 0,42 -42,0" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full">
+                <rect width="120" height="120" fill="#FFFFFF"/>
+                <g transform="translate(60, 60)">
+                    <polygon points="0,-52 52,0 0,52 -52,0" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5"/>
                     ${diamondGraphic}
                 </g>
-                <!-- Title & Description -->
-                <text x="160" y="126" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="24" font-weight="800" fill="${pair.textAccent}">${pair.title}</text>
-                <line x1="48" y1="136" x2="272" y2="136" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-                <text x="160" y="160" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="14" font-weight="700" fill="${pair.textAccent}">${pair.definition}</text>
-                <text x="160" y="182" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">${pair.examples.slice(0, 34)}</text>
-                <text x="160" y="199" text-anchor="middle" font-family="Prompt, Tahoma, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">${pair.examples.slice(34)}</text>
             </svg>`;
         }
 
         function renderBinCardInnerHTML(pair, isClosed) {
             const fbId = `bin-fb-${pair.pairId}-${Math.random().toString(36).slice(2, 6)}`;
             return `
-                <div class="relative w-full h-full flex flex-col items-center justify-center bg-white rounded-xl overflow-hidden p-1">
-                    <!-- Animated Slamming Lid Overlay (Shown when correctly matched!) -->
-                    <div class="${isClosed ? 'bin-lid-closed' : 'hidden'} absolute top-0 left-1/2 -translate-x-1/2 w-[84%] z-20 pointer-events-none drop-shadow-lg">
-                        <div class="h-2.5 w-1/3 mx-auto rounded-t-md" style="background:${pair.lidLight}; border: 1.5px solid ${pair.lidDark}; border-bottom:none;"></div>
-                        <div class="h-4 w-full rounded-md flex items-center justify-center" style="background:${pair.lidMain}; border: 2px solid ${pair.lidDark};">
-                            <span class="text-[9px] font-black tracking-wider ${pair.pairId === 3 || pair.pairId === 5 ? 'text-slate-900' : 'text-white'}">ปิดฝาเรียบร้อย!</span>
-                        </div>
-                    </div>
-
-                    <!-- Hover Open-Lid Visual Cue when dragging a text card over this bin -->
-                    <div class="bin-hover-open-hint opacity-0 transition-all duration-150 absolute top-1 inset-x-2 z-10 pointer-events-none bg-[#B71C1C] text-white text-[10px] font-extrabold py-0.5 rounded-full shadow">
-                        <i class="fa-solid fa-arrow-down mr-0.5"></i> ปล่อยลงถังนี้!
-                    </div>
-
+                <div class="relative w-full h-full flex items-center justify-center bg-white rounded-xl overflow-hidden p-1">
                     <img src="${pair.binImg}" alt="${pair.title}"
-                        class="w-full h-full object-contain transition-all duration-300 ${isClosed ? 'brightness-95 scale-[0.97]' : ''}"
+                        class="w-full h-full object-contain pointer-events-none transition-transform duration-300 ${isClosed ? 'scale-95' : ''}"
                         draggable="false"
                         onerror="this.style.display='none'; document.getElementById('${fbId}').classList.remove('hidden');">
-                    <div id="${fbId}" class="hidden w-full h-full">
+                    <div id="${fbId}" class="hidden w-full h-full pointer-events-none">
                         ${getBinFallbackSVG(pair)}
                     </div>
 
+                    <!-- Hover Open-Lid Prompt -->
+                    ${!isClosed ? `
+                        <div class="bin-hover-open-hint opacity-0 transition-all duration-200 absolute top-1.5 inset-x-2 py-0.5 rounded-full bg-[#B71C1C] text-white text-[10px] font-extrabold text-center shadow pointer-events-none">
+                            ปล่อยเพื่อปิดฝาถัง!
+                        </div>
+                    ` : ''}
+
+                    <!-- Animated Closing Lid Overlay when Matched! -->
                     ${isClosed ? `
-                        <div class="absolute bottom-1.5 inset-x-1.5 z-20 bg-emerald-600/95 text-white rounded-lg py-1 px-2 text-[10px] sm:text-xs font-extrabold flex items-center justify-center gap-1 shadow">
+                        <div class="bin-lid-closed absolute top-0.5 inset-x-3 sm:inset-x-5 z-10 pointer-events-none flex flex-col items-center">
+                            <div class="w-10 h-2.5 rounded-t-lg border border-black/15 shadow-xs" style="background:${pair.lidMain};"></div>
+                            <div class="w-full h-4 sm:h-5 rounded-t-xl border border-black/20 shadow-md flex items-center justify-center" style="background:${pair.lidMain};">
+                                <div class="w-3/4 h-1 rounded-full opacity-55" style="background:${pair.lidLight};"></div>
+                            </div>
+                            <div class="w-[106%] h-2 rounded-full shadow-md" style="background:${pair.lidDark};"></div>
+                        </div>
+                        <div class="absolute bottom-1.5 inset-x-1.5 py-0.5 px-2 rounded-full bg-emerald-600/95 text-white text-[10px] sm:text-xs font-extrabold flex items-center justify-center gap-1 shadow-md pointer-events-none">
                             <i class="fa-solid fa-circle-check"></i>
-                            <span>${pair.title} (ถูก!)</span>
+                            <span>ปิดฝาถังเรียบร้อย!</span>
                         </div>
                     ` : ''}
                 </div>
@@ -1483,27 +1511,83 @@
 
         function renderTextCardInnerHTML(pair, isMatched) {
             const fbId = `txt-fb-${pair.pairId}-${Math.random().toString(36).slice(2, 6)}`;
-            return `
-                <div class="relative w-full h-full flex items-center justify-center bg-white rounded-xl overflow-hidden p-1">
-                    <img src="${pair.textImg}" alt="ข้อความ ${pair.title}"
-                        class="w-full h-full object-contain pointer-events-none"
-                        draggable="false"
-                        onerror="this.style.display='none'; document.getElementById('${fbId}').classList.remove('hidden');">
-                    <div id="${fbId}" class="hidden w-full h-full pointer-events-none">
-                        ${getTextFallbackSVG(pair)}
+
+            if (pair.pairId === 5) {
+                return `
+                    <div class="relative w-full h-full flex items-center justify-center bg-white rounded-xl overflow-hidden p-1">
+                        <img src="${pair.textImg}" alt="ข้อความ ${pair.title}"
+                            class="w-full h-full object-contain pointer-events-none"
+                            draggable="false"
+                            onerror="this.style.display='none'; document.getElementById('${fbId}').classList.remove('hidden');">
+                        <div id="${fbId}" class="hidden w-full h-full pointer-events-none">
+                            ${getTextFallbackSVG(pair)}
+                        </div>
+                        ${!isMatched ? `
+                            <div class="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#FEF2F2]/90 text-[#B71C1C] border border-[#FECACA] flex items-center justify-center text-[9px] shadow-2xs pointer-events-none">
+                                <i class="fa-solid fa-up-down-left-right"></i>
+                            </div>
+                        ` : `
+                            <div class="absolute inset-0 bg-emerald-950/65 backdrop-blur-[1px] flex flex-col items-center justify-center text-white p-2">
+                                <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-sm mb-1 shadow">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <span class="text-xs font-extrabold">ใส่ถัง ${pair.title} แล้ว</span>
+                            </div>
+                        `}
                     </div>
+                `;
+            }
+
+            return `
+                <div class="relative w-full h-full flex items-center bg-white rounded-xl overflow-hidden px-1.5 py-1 gap-1.5">
+                    <!-- Left: Enlarged Diamond Logo cropped from pic2/pic4/pic6/pic8 -->
+                    <div class="w-[37%] h-full shrink-0 cropped-diamond-viewport rounded-lg pointer-events-none">
+                        <img src="${pair.textImg}" alt="โลโก้ ${pair.title}"
+                            draggable="false"
+                            onerror="this.style.display='none'; document.getElementById('${fbId}').classList.remove('hidden');">
+                        <div id="${fbId}" class="hidden w-full h-full">
+                            ${getDiamondOnlySVG(pair)}
+                        </div>
+                    </div>
+
+                    <!-- Right: Enlarged Bold Title & Readable Description (Matches "แยกของเหลว" scale) -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-center text-left pr-1 pointer-events-none">
+                        <div class="text-lg sm:text-xl font-black leading-none tracking-tight truncate" style="color:${pair.textAccent};">
+                            ${pair.title}
+                        </div>
+                        <div class="w-full h-[2.5px] bg-slate-900 my-1 rounded-full"></div>
+                        <div class="text-[11px] sm:text-xs font-extrabold leading-tight line-clamp-1" style="color:${pair.textAccent};">
+                            ${pair.definition}
+                        </div>
+                        <div class="text-[10px] sm:text-[11px] font-bold text-slate-900 leading-tight line-clamp-2 mt-0.5">
+                            ${pair.examples}
+                        </div>
+                    </div>
+
                     ${!isMatched ? `
-                        <div class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#FEF2F2] text-[#B71C1C] border border-[#FECACA] flex items-center justify-center text-[10px] shadow-xs pointer-events-none">
+                        <div class="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#FEF2F2]/90 text-[#B71C1C] border border-[#FECACA] flex items-center justify-center text-[9px] shadow-2xs pointer-events-none">
                             <i class="fa-solid fa-up-down-left-right"></i>
                         </div>
                     ` : `
-                        <div class="absolute inset-0 bg-emerald-950/60 backdrop-blur-[1px] flex flex-col items-center justify-center text-white p-2">
+                        <div class="absolute inset-0 bg-emerald-950/65 backdrop-blur-[1px] flex flex-col items-center justify-center text-white p-2">
                             <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-sm mb-1 shadow">
                                 <i class="fa-solid fa-check"></i>
                             </div>
-                            <span class="text-[11px] font-extrabold">ใส่ถัง ${pair.title} แล้ว</span>
+                            <span class="text-xs font-extrabold">ใส่ถัง ${pair.title} แล้ว</span>
                         </div>
                     `}
+                </div>
+            `;
+        }
+
+        function renderFaceDownCardInnerHTML(slotLabel) {
+            return `
+                <div class="w-full h-full card-back-studio flex flex-col items-center justify-center p-2 text-center select-none">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#B71C1C] text-white flex items-center justify-center text-sm sm:text-base shadow-md border-2 border-white/25 mb-1">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-extrabold text-white tracking-wide">${slotLabel}</div>
+                    <div class="text-[9px] text-neutral-400">รอเปิดป้ายพร้อมกัน</div>
                 </div>
             `;
         }
@@ -1511,67 +1595,31 @@
         function renderAnswerKeyModal() {
             const container = document.getElementById('answers-grid');
             if (!container) return;
-
-            container.innerHTML = WASTE_PAIRS.map(pair => `
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-[#D4E2C4]">
-                    <div class="text-xs font-extrabold uppercase tracking-wider mb-3 flex flex-wrap items-center gap-2" style="color:${pair.textAccent}">
-                        <span class="w-5 h-5 rounded-full text-white flex items-center justify-center text-[11px]" style="background:${pair.binColor}">${pair.pairId}</span>
-                        <span>คู่ที่ ${pair.pairId}: ${pair.title}</span>
-                        <span class="text-slate-400 font-normal ml-auto">ไฟล์: ${pair.binImg} คู่กับ ${pair.textImg}</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 items-center">
-                        <div class="h-44 sm:h-52 rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center justify-center">
-                            <img src="${pair.binImg}" alt="${pair.title}" class="max-h-full max-w-full object-contain"
-                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden w-full h-full">${getBinFallbackSVG(pair)}</div>
+            container.innerHTML = WASTE_PAIRS.map((pair, idx) => {
+                const n1 = idx * 2 + 1;
+                const n2 = idx * 2 + 2;
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-neutral-200">
+                        <div class="text-xs font-extrabold uppercase tracking-wider mb-3 flex flex-wrap items-center gap-2" style="color:${pair.textAccent}">
+                            <span class="w-5 h-5 rounded-full text-white flex items-center justify-center text-[11px]" style="background:${pair.binColor}">${pair.pairId}</span>
+                            <span>คู่ที่ ${pair.pairId}: ${pair.title}</span>
+                            <span class="text-neutral-400 font-normal ml-auto">ไฟล์: pic${n1}.jpg คู่กับ pic${n2}.jpg</span>
                         </div>
-                        <div class="h-44 sm:h-52 rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center justify-center">
-                            <img src="${pair.textImg}" alt="ข้อความ ${pair.title}" class="max-h-full max-w-full object-contain"
-                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden w-full h-full">${getTextFallbackSVG(pair)}</div>
+                        <div class="grid grid-cols-2 gap-3 items-stretch">
+                            <div class="h-32 rounded-xl overflow-hidden border border-neutral-200 bg-white">
+                                ${renderBinCardInnerHTML(pair, true)}
+                            </div>
+                            <div class="h-32 rounded-xl overflow-hidden border border-neutral-200 bg-white">
+                                ${renderTextCardInnerHTML(pair, false)}
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         /* ===================================================================
-           7. RANDOMIZED INTERLEAVED BOARD GENERATOR (BINS & TEXTS SHUFFLED)
-           =================================================================== */
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        /**
-         * สร้างกระดานสุ่ม 5 แถว (ถังขยะเรียงสุ่ม และสลับฝั่งซ้าย-ขวากับป้ายข้อความ)
-         */
-        function generateRandomizedBoardLayout(prevSignature = '') {
-            let layout = [];
-            let sig = '';
-            let attempts = 0;
-
-            do {
-                const shuffledBins = shuffleArray(WASTE_PAIRS);
-                const shuffledTexts = shuffleArray(WASTE_PAIRS);
-                layout = shuffledBins.map((binItem, idx) => ({
-                    binPairId: binItem.pairId,
-                    textPairId: shuffledTexts[idx].pairId,
-                    binOnLeft: Math.random() < 0.5 // สุ่มให้ถังขยะอยู่สลับซ้าย-ขวากับข้อความได้
-                }));
-                sig = layout.map(r => `${r.binPairId}:${r.textPairId}:${r.binOnLeft ? 'L' : 'R'}`).join('|');
-                attempts++;
-            } while (sig === prevSignature && attempts < 25);
-
-            return { layout, signature: sig };
-        }
-
-        /* ===================================================================
-           8. HOST CONTROLLER LOGIC
+           7. HOST CONTROLLER LOGIC
            =================================================================== */
         function enterHostMode() {
             initAudio();
@@ -1582,6 +1630,7 @@
         function confirmBackToLanding() {
             if (hostState.timerInterval) clearInterval(hostState.timerInterval);
             if (playerState.timerInterval) clearInterval(playerState.timerInterval);
+            cancelActiveDrag();
             if (peer) {
                 peer.destroy();
                 peer = null;
@@ -1603,8 +1652,8 @@
 
                 peer.on('open', () => {
                     const badge = document.getElementById('host-status-badge');
-                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> พร้อมรับผู้เล่น (Online)';
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> พร้อมรับผู้เล่น (Online)';
                 });
 
                 peer.on('disconnected', () => {
@@ -1627,8 +1676,8 @@
                 peer.on('error', (err) => {
                     console.warn('PeerJS Host error:', err);
                     const badge = document.getElementById('host-status-badge');
-                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> โหมดจำลอง/ออฟไลน์';
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> โหมดจำลอง/ออฟไลน์';
                 });
             } catch (e) {
                 console.warn('PeerJS init failed:', e);
@@ -1649,7 +1698,7 @@
                 width: 184,
                 height: 184,
                 colorDark: '#2B2825',
-                colorLight: '#ffffff',
+                colorLight: '#FFFFFF',
                 correctLevel: QRCode.CorrectLevel.M
             });
 
@@ -1661,7 +1710,7 @@
                     width: 280,
                     height: 280,
                     colorDark: '#2B2825',
-                    colorLight: '#ffffff',
+                    colorLight: '#FFFFFF',
                     correctLevel: QRCode.CorrectLevel.M
                 });
             }
@@ -1745,6 +1794,40 @@
             }
         }
 
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateRandomizedBoardLayout(prevSignature = '') {
+            const build = () => {
+                const shuffledBins = shuffleArray([1, 2, 3, 4, 5]);
+                let shuffledTexts = shuffleArray([1, 2, 3, 4, 5]);
+                if (shuffledTexts.every((id, i) => id === shuffledBins[i])) {
+                    shuffledTexts = [...shuffledTexts.slice(1), shuffledTexts[0]];
+                }
+                const layout = shuffledBins.map((binId, idx) => ({
+                    binPairId: binId,
+                    textPairId: shuffledTexts[idx],
+                    binOnLeft: Math.random() < 0.5
+                }));
+                const sig = layout.map(r => `${r.binPairId}-${r.textPairId}-${r.binOnLeft ? 1 : 0}`).join('|');
+                return { layout, sig };
+            };
+
+            let result = build();
+            let attempts = 0;
+            while (result.sig === prevSignature && attempts < 25) {
+                result = build();
+                attempts++;
+            }
+            return result;
+        }
+
         function handleHostReceiveData(conn, data) {
             if (!data || !data.type) return;
 
@@ -1779,8 +1862,8 @@
                 showToast(`${cleanName} เข้าร่วมห้องแล้ว (${hostState.players.length}/${MAX_PLAYERS})`, 'info');
 
                 if (hostState.phase === 'PLAYING') {
-                    const { layout, signature } = generateRandomizedBoardLayout('');
-                    playerObj.lastLayoutSig = signature;
+                    const { layout, sig } = generateRandomizedBoardLayout('');
+                    playerObj.lastLayoutSig = sig;
                     conn.send({
                         type: 'START_NOW',
                         layout: layout,
@@ -1878,14 +1961,14 @@
         function beginActiveRound() {
             hostState.phase = 'PLAYING';
             hostState.timeLeft = hostState.duration;
-            playSound('go');
+            playSound('spin');
 
-            document.getElementById('host-phase-label').textContent = 'กำลังแข่งขัน (กำลังแยกขยะ!)';
+            document.getElementById('host-phase-label').textContent = 'กำลังแข่งขัน (ลากข้อความใส่ถังขยะ!)';
             document.getElementById('host-phase-label').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
 
             hostState.players.forEach(p => {
-                const { layout, signature } = generateRandomizedBoardLayout(p.lastLayoutSig);
-                p.lastLayoutSig = signature;
+                const { layout, sig } = generateRandomizedBoardLayout(p.lastLayoutSig);
+                p.lastLayoutSig = sig;
 
                 if (!p.isSim && p.conn && p.conn.open) {
                     try {
@@ -1965,7 +2048,7 @@
             const simPlayers = hostState.players.filter(p => p.isSim);
             simPlayers.forEach(bot => {
                 let currentStep = 0;
-                const stepDelay = 2500 + Math.random() * 3500;
+                const stepDelay = 2800 + Math.random() * 3400;
                 const botTimer = setInterval(() => {
                     if (hostState.phase !== 'PLAYING' || bot.finished || !hostState.players.includes(bot)) {
                         clearInterval(botTimer);
@@ -1999,6 +2082,7 @@
 
             hostState.players.push({
                 id: `sim-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                empId: '',
                 name: pickName,
                 conn: null,
                 isSim: true,
@@ -2024,7 +2108,9 @@
             if (!target.isSim && target.conn && target.conn.open) {
                 try {
                     target.conn.send({ type: 'KICKED' });
-                } catch (e) {}
+                } catch (e) {
+                    // Ignore
+                }
             }
             hostState.players = hostState.players.filter(p => p.id !== playerId);
             updateHostUI();
@@ -2063,15 +2149,16 @@
             document.getElementById('stat-possible-pairs').textContent = `${activeCount} คน`;
 
             const modalCountEl = document.getElementById('qr-modal-player-count');
-            if (modalCountEl) modalCountEl.textContent = `${total} / ${MAX_PLAYERS}`;
-
+            if (modalCountEl) {
+                modalCountEl.textContent = `${total} / ${MAX_PLAYERS}`;
+            }
             const modalChipsEl = document.getElementById('qr-modal-player-chips');
             if (modalChipsEl) {
                 if (total === 0) {
                     modalChipsEl.innerHTML = `<span class="text-xs text-neutral-500">รอพนักงานสแกน QR Code...</span>`;
                 } else {
                     modalChipsEl.innerHTML = hostState.players.map(p => `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#2B2825] border border-[#FECACA] text-xs font-bold">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FEF2F2] text-[#2B2825] border border-[#FECACA] text-xs font-bold">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span>${p.name}</span>
                         </span>
@@ -2089,7 +2176,7 @@
             } else {
                 grid.innerHTML = hostState.players.map(p => {
                     const statusBadge = p.finished
-                        ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ครบ 5/5 (${p.elapsedSec ? p.elapsedSec.toFixed(1) + ' วิ' : '-'})</span>`
+                        ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ปิดฝาครบ 5/5 (${p.elapsedSec ? p.elapsedSec.toFixed(1) + ' วิ' : '-'})</span>`
                         : `<span class="text-[11px] font-bold text-[#B71C1C] bg-[#FEF2F2] px-2 py-0.5 rounded-full">${p.matchedCount}/5 ถัง</span>`;
 
                     return `
@@ -2104,7 +2191,7 @@
                                     ${statusBadge}
                                 </div>
                             </div>
-                            <button onclick="removePlayerById('${p.id}')" title="ลบผู้เล่นคนนี้" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white hover:bg-rose-100 text-slate-400 hover:text-[#B71C1C] border border-slate-200 flex items-center justify-center text-xs transition-colors cursor-pointer">
+                            <button onclick="removePlayerById('${p.id}')" title="ลบผู้เล่นคนนี้" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white hover:bg-rose-100 text-neutral-400 hover:text-rose-600 border border-neutral-200 flex items-center justify-center text-xs transition-colors cursor-pointer">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
@@ -2136,7 +2223,7 @@
                 const rank = idx + 1;
                 const isFirst = rank === 1 && p.matchedCount > 0;
                 const rowStyle = isFirst
-                    ? 'bg-gradient-to-r from-[#FEF2F2] to-white border-2 border-[#B71C1C] shadow-sm'
+                    ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFF5F5] border-2 border-[#B71C1C] shadow-sm'
                     : 'bg-[#FAFAFA] border border-neutral-200';
                 const rankBadge = isFirst
                     ? `<div class="w-8 h-8 rounded-full bg-[#B71C1C] text-white font-black text-sm flex items-center justify-center shadow-xs"><i class="fa-solid fa-crown"></i></div>`
@@ -2147,7 +2234,7 @@
                     : (hostState.phase === 'LOBBY' ? 'รอเริ่ม' : 'กำลังเล่น...');
 
                 const statusText = p.finished
-                    ? `<span class="text-emerald-700 font-bold">ครบ 5/5 ถัง</span>`
+                    ? `<span class="text-emerald-700 font-bold">ปิดฝาครบ 5/5 ถัง</span>`
                     : `<span class="text-neutral-600 font-semibold">ได้ ${p.matchedCount}/5 ถัง</span>`;
 
                 return `
@@ -2161,7 +2248,7 @@
                                 </div>
                                 <div class="text-xs flex items-center gap-2">
                                     ${statusText}
-                                    ${p.mistakes > 0 ? `<span class="text-[#B71C1C]">• พลาด ${p.mistakes} ครั้ง</span>` : ''}
+                                    ${p.mistakes > 0 ? `<span class="text-rose-600">• เด้งออก ${p.mistakes} ครั้ง</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -2174,14 +2261,16 @@
         }
 
         /* ===================================================================
-           9. PLAYER MOBILE JOIN & CONNECTION LOGIC
+           8. PLAYER MOBILE JOIN & CONNECTION
            =================================================================== */
         function scrollInputAboveKeyboard(el) {
             if (!el) return;
             setTimeout(() => {
                 try {
                     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } catch (e) {}
+                } catch (e) {
+                    // Ignore
+                }
             }, 220);
         }
 
@@ -2400,6 +2489,7 @@
 
             if (data.type === 'KICKED') {
                 playerState.wasKicked = true;
+                cancelActiveDrag();
                 if (playerState.timerInterval) clearInterval(playerState.timerInterval);
                 if (playerState.conn) playerState.conn.close();
                 document.getElementById('player-screen-game').classList.add('hidden');
@@ -2412,7 +2502,7 @@
             if (data.type === 'JOINED_OK') {
                 setupPlayerWaitingBoard();
                 playSound('join');
-                showToast('เข้าสู่ห้องสำเร็จ! รอผู้ควบคุมเกมกดเริ่ม', 'success');
+                showToast('เข้าสู่ห้องสำเร็จ! คว่ำภาพไว้ก่อน รอผู้ควบคุมเกมกดเริ่ม', 'success');
             } else if (data.type === 'COUNTDOWN') {
                 const overlay = document.getElementById('countdown-overlay');
                 const numEl = document.getElementById('countdown-number');
@@ -2424,11 +2514,11 @@
                 playSound('tick');
             } else if (data.type === 'START_NOW') {
                 document.getElementById('countdown-overlay').classList.add('hidden');
-                const layout = data.layout || generateRandomizedBoardLayout('').layout;
-                startPlayerSpinAndPlay(layout, data.duration || 60, data.timeLeft || data.duration || 60);
+                const finalLayout = data.layout || generateRandomizedBoardLayout('').layout;
+                startPlayerSpinAndPlay(finalLayout, data.duration || 60, data.timeLeft || data.duration || 60);
             } else if (data.type === 'TIME_UP') {
-                if (playerState.timerInterval) clearInterval(playerState.timerInterval);
                 cancelActiveDrag();
+                if (playerState.timerInterval) clearInterval(playerState.timerInterval);
                 if (playerState.phase !== 'FINISHED') {
                     playerState.phase = 'FINISHED';
                     playSound('timeup');
@@ -2437,15 +2527,15 @@
                     document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-flag-checkered"></i><span>หมดเวลา!</span>';
                 }
             } else if (data.type === 'RESET_ROUND') {
-                if (playerState.timerInterval) clearInterval(playerState.timerInterval);
                 cancelActiveDrag();
+                if (playerState.timerInterval) clearInterval(playerState.timerInterval);
                 setupPlayerWaitingBoard();
                 showToast('ผู้ควบคุมเกมรีเซ็ตรอบใหม่แล้ว เตรียมพร้อม!', 'info');
             }
         }
 
         /* ===================================================================
-           10. PLAYER BOARD: SPIN SHUFFLE & DRAG-AND-DROP INTO BINS
+           9. PLAYER BOARD: FACE-DOWN START -> SWIRL SHUFFLE -> DRAG & DROP
            =================================================================== */
         function setupPlayerWaitingBoard() {
             playerState.phase = 'WAITING';
@@ -2463,7 +2553,7 @@
 
             document.getElementById('player-connection-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>เชื่อมต่อห้อง ${playerState.roomCode} แล้ว</span>`;
             document.getElementById('player-greeting').textContent = `ผู้เล่น: ${playerState.name}`;
-            document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-hourglass-half animate-spin"></i><span>รอผู้ควบคุมกดเริ่ม...</span>';
+            document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-eye-slash text-rose-300"></i><span>คว่ำภาพไว้ — รอผู้ควบคุมกดเริ่ม...</span>';
 
             document.getElementById('player-timer-text').classList.add('hidden');
             document.getElementById('player-timer-bar-wrap').classList.add('hidden');
@@ -2471,7 +2561,7 @@
             document.getElementById('player-matched-banner').classList.add('hidden');
             document.getElementById('player-timeup-banner').classList.add('hidden');
 
-            renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', false);
+            renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', 'FACE_DOWN');
         }
 
         function startPlayerSpinAndPlay(finalLayout, duration, timeLeft) {
@@ -2489,32 +2579,29 @@
             document.getElementById('player-header-badge').classList.add('flex');
             document.getElementById('player-progress-count').textContent = '0/5';
 
-            document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-arrows-spin animate-spin text-[#F7941D]"></i><span>กำลังหมุนคละรูปภาพ...</span>';
+            document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-arrows-spin animate-spin text-rose-300"></i><span>กำลังหงายภาพและวนๆรูปคละกัน...</span>';
             document.getElementById('player-timer-text').classList.remove('hidden');
             document.getElementById('player-timer-bar-wrap').classList.remove('hidden');
             document.getElementById('player-drag-hint').classList.add('hidden');
             document.getElementById('player-matched-banner').classList.add('hidden');
             document.getElementById('player-timeup-banner').classList.add('hidden');
 
-            // 1. หมุนคละรูปภาพทั้งหมดก่อน
             playSound('spin');
-            renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', true);
+            renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', 'SPINNING');
 
-            // สลับลำดับกลางคันระหว่างหมุนเพื่อให้ดูคละกันจริงๆ
             setTimeout(() => {
                 playerState.rowsLayout = finalLayout;
-                renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', true);
-            }, 620);
+                renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', 'SPINNING');
+            }, 660);
 
-            // 2. เมื่อหยุดนิ่งแล้ว เริ่มจับเวลาและให้ผู้เล่นลากข้อความใส่ถังขยะ
             setTimeout(() => {
                 playerState.phase = 'PLAYING';
                 playerState.startTimeMs = performance.now();
                 playSound('go');
 
-                document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-hand-pointer text-[#F7941D]"></i><span>ลากข้อความใส่ถังขยะเลย!</span>';
+                document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-hand-pointer text-rose-300"></i><span>ลากข้อความใส่ถังขยะเลย!</span>';
                 document.getElementById('player-drag-hint').classList.remove('hidden');
-                renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', false);
+                renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', 'PLAYING');
 
                 updatePlayerTimerDisplay();
                 if (playerState.timerInterval) clearInterval(playerState.timerInterval);
@@ -2531,7 +2618,7 @@
                         }
                     }
                 }, 1000);
-            }, 1300);
+            }, 1400);
         }
 
         function updatePlayerTimerDisplay() {
@@ -2549,12 +2636,12 @@
             }
         }
 
-        /**
-         * วาดกระดาน 5 แถว (ถังขยะเรียงตามความสุ่ม และอยู่สลับฝั่งซ้าย-ขวากับข้อความ)
-         */
-        function renderSortingBoard(containerId, rowsLayout, matchedSet, mode, isSpinning) {
+        function renderSortingBoard(containerId, rowsLayout, matchedSet, mode, boardStage = 'PLAYING') {
             const board = document.getElementById(containerId);
             if (!board) return;
+
+            const isFaceDown = boardStage === 'FACE_DOWN';
+            const isSpinning = boardStage === 'SPINNING';
 
             board.innerHTML = rowsLayout.map((row, rowIdx) => {
                 const binPair = WASTE_PAIRS.find(p => p.pairId === row.binPairId);
@@ -2562,13 +2649,29 @@
                 const isBinClosed = matchedSet.has(binPair.pairId);
                 const isTextMatched = matchedSet.has(textPair.pairId);
 
-                const spinClassLeft = isSpinning ? (rowIdx % 2 === 0 ? 'animate-spin-cw' : 'animate-spin-ccw') : '';
-                const spinClassRight = isSpinning ? (rowIdx % 2 === 0 ? 'animate-spin-ccw' : 'animate-spin-cw') : '';
+                const swirlClassLeft = isSpinning ? (rowIdx % 2 === 0 ? 'animate-swirl-cw' : 'animate-swirl-ccw') : '';
+                const swirlClassRight = isSpinning ? (rowIdx % 2 === 0 ? 'animate-swirl-ccw' : 'animate-swirl-cw') : '';
+
+                const leftNum = rowIdx * 2 + 1;
+                const rightNum = rowIdx * 2 + 2;
+
+                if (isFaceDown) {
+                    return `
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 items-stretch">
+                            <div class="h-28 sm:h-32 rounded-2xl border-2 border-white/20 shadow-md overflow-hidden">
+                                ${renderFaceDownCardInnerHTML(`แผ่นป้ายที่ ${leftNum}`)}
+                            </div>
+                            <div class="h-28 sm:h-32 rounded-2xl border-2 border-white/20 shadow-md overflow-hidden">
+                                ${renderFaceDownCardInnerHTML(`แผ่นป้ายที่ ${rightNum}`)}
+                            </div>
+                        </div>
+                    `;
+                }
 
                 const binHTML = `
                     <div data-bin-pair="${binPair.pairId}" data-mode="${mode}"
                         onclick="handleBinTap('${mode}', ${binPair.pairId})"
-                        class="bin-drop-zone h-24 sm:h-28 rounded-2xl bg-white border-2 ${isBinClosed ? 'border-emerald-400 bg-emerald-50/40' : 'border-white/80'} shadow-md overflow-hidden ${row.binOnLeft ? spinClassLeft : spinClassRight}">
+                        class="bin-drop-zone h-28 sm:h-32 rounded-2xl bg-white border-2 ${isBinClosed ? 'border-emerald-400 bg-emerald-50/40' : 'border-white/85'} shadow-md overflow-hidden ${row.binOnLeft ? swirlClassLeft : swirlClassRight}">
                         ${renderBinCardInnerHTML(binPair, isBinClosed)}
                     </div>
                 `;
@@ -2578,7 +2681,7 @@
                         data-text-pair="${textPair.pairId}" data-mode="${mode}"
                         onpointerdown="startTextCardDrag(event, '${mode}', ${textPair.pairId})"
                         onclick="handleTextTap('${mode}', ${textPair.pairId})"
-                        class="draggable-text-card h-24 sm:h-28 rounded-2xl bg-white border-2 ${isTextMatched ? 'border-emerald-400 opacity-75 pointer-events-none' : 'border-neutral-300 hover:border-[#B71C1C]'} shadow-md overflow-hidden ${row.binOnLeft ? spinClassRight : spinClassLeft}">
+                        class="draggable-text-card h-28 sm:h-32 rounded-2xl bg-white border-2 ${isTextMatched ? 'border-emerald-400 opacity-75 pointer-events-none' : 'border-neutral-300 hover:border-[#B71C1C]'} shadow-md overflow-hidden ${row.binOnLeft ? swirlClassRight : swirlClassLeft}">
                         ${renderTextCardInnerHTML(textPair, isTextMatched)}
                     </div>
                 `;
@@ -2592,164 +2695,119 @@
         }
 
         /* ===================================================================
-           11. SMOOTH TOUCH & MOUSE DRAG-AND-DROP ENGINE + BOUNCE-BACK PHYSICS
+           10. POINTER DRAG & DROP + TAP-TO-DROP LOGIC
            =================================================================== */
-        function startTextCardDrag(e, mode, textPairId) {
-            if (e.button !== undefined && e.button !== 0) return;
+        function startTextCardDrag(event, mode, textPairId) {
+            if (event.button !== undefined && event.button !== 0) return;
 
             if (mode === 'player') {
-                if (playerState.phase !== 'PLAYING' || playerState.matchedPairIds.has(textPairId)) return;
+                if (playerState.phase !== 'PLAYING') return;
+                if (playerState.matchedPairIds.has(textPairId)) return;
             } else {
                 if (simState.isSpinning || simState.matchedPairIds.has(textPairId)) return;
             }
 
-            const sourceEl = e.currentTarget;
+            const sourceEl = event.currentTarget;
             if (!sourceEl) return;
 
-            initAudio();
-            playSound('tick');
-
             const rect = sourceEl.getBoundingClientRect();
-            const ghost = document.getElementById('drag-ghost');
-            if (!ghost) return;
+            const ghostEl = document.getElementById('drag-ghost');
+            if (!ghostEl) return;
 
             dragCtx.active = true;
             dragCtx.mode = mode;
             dragCtx.textPairId = textPairId;
             dragCtx.sourceEl = sourceEl;
-            dragCtx.ghostEl = ghost;
+            dragCtx.ghostEl = ghostEl;
             dragCtx.hoveredBinEl = null;
             dragCtx.hoveredBinPairId = null;
-            dragCtx.offsetX = e.clientX - rect.left;
-            dragCtx.offsetY = e.clientY - rect.top;
-            dragCtx.lastX = e.clientX;
-            dragCtx.lastY = e.clientY;
+            dragCtx.offsetX = event.clientX - rect.left;
+            dragCtx.offsetY = event.clientY - rect.top;
+            dragCtx.lastX = event.clientX;
+            dragCtx.lastY = event.clientY;
 
             sourceEl.classList.add('is-dragging-source');
 
-            ghost.style.width = `${rect.width}px`;
-            ghost.style.height = `${rect.height}px`;
-            ghost.innerHTML = sourceEl.innerHTML;
-            ghost.classList.remove('hidden');
-            updateDragGhostPosition(e.clientX, e.clientY);
+            ghostEl.style.width = `${rect.width}px`;
+            ghostEl.style.height = `${rect.height}px`;
+            ghostEl.innerHTML = sourceEl.innerHTML;
+            ghostEl.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0) scale(1.06)`;
+            ghostEl.classList.remove('hidden');
+
+            document.addEventListener('pointermove', onGlobalPointerMove, { passive: false });
+            document.addEventListener('pointerup', onGlobalPointerUp);
+            document.addEventListener('pointercancel', cancelActiveDrag);
         }
 
-        function updateDragGhostPosition(clientX, clientY) {
-            if (!dragCtx.active || !dragCtx.ghostEl) return;
-            const x = clientX - dragCtx.offsetX;
-            const y = clientY - dragCtx.offsetY;
-            dragCtx.ghostEl.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.06) rotate(-2deg)`;
-        }
+        function onGlobalPointerMove(event) {
+            if (!dragCtx.active) return;
+            event.preventDefault();
 
-        function detectHoveredBin(clientX, clientY) {
-            const elements = document.elementsFromPoint(clientX, clientY);
-            let foundBin = null;
-            for (const el of elements) {
-                if (el && el.classList && el.classList.contains('bin-drop-zone')) {
-                    if (el.dataset.mode === dragCtx.mode) {
-                        foundBin = el;
-                        break;
-                    }
-                }
-            }
+            dragCtx.lastX = event.clientX;
+            dragCtx.lastY = event.clientY;
 
-            if (dragCtx.hoveredBinEl && dragCtx.hoveredBinEl !== foundBin) {
+            const x = event.clientX - dragCtx.offsetX;
+            const y = event.clientY - dragCtx.offsetY;
+            dragCtx.ghostEl.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.06)`;
+
+            const elUnder = document.elementFromPoint(event.clientX, event.clientY);
+            const binZone = elUnder ? elUnder.closest(`.bin-drop-zone[data-mode="${dragCtx.mode}"]`) : null;
+
+            if (dragCtx.hoveredBinEl && dragCtx.hoveredBinEl !== binZone) {
                 dragCtx.hoveredBinEl.classList.remove('is-drag-over');
+                dragCtx.hoveredBinEl = null;
+                dragCtx.hoveredBinPairId = null;
             }
 
-            if (foundBin) {
-                const binPairId = parseInt(foundBin.dataset.binPair, 10);
-                const matchedSet = dragCtx.mode === 'player' ? playerState.matchedPairIds : simState.matchedPairIds;
-                if (!matchedSet.has(binPairId)) {
-                    foundBin.classList.add('is-drag-over');
-                    dragCtx.hoveredBinEl = foundBin;
+            if (binZone) {
+                const binPairId = parseInt(binZone.dataset.binPair, 10);
+                const isAlreadyClosed = dragCtx.mode === 'player'
+                    ? playerState.matchedPairIds.has(binPairId)
+                    : simState.matchedPairIds.has(binPairId);
+
+                if (!isAlreadyClosed) {
+                    binZone.classList.add('is-drag-over');
+                    dragCtx.hoveredBinEl = binZone;
                     dragCtx.hoveredBinPairId = binPairId;
-                    return;
                 }
             }
-
-            dragCtx.hoveredBinEl = null;
-            dragCtx.hoveredBinPairId = null;
         }
 
-        window.addEventListener('pointermove', (e) => {
+        function onGlobalPointerUp() {
             if (!dragCtx.active) return;
-            e.preventDefault();
-            dragCtx.lastX = e.clientX;
-            dragCtx.lastY = e.clientY;
-            updateDragGhostPosition(e.clientX, e.clientY);
-            detectHoveredBin(e.clientX, e.clientY);
-        }, { passive: false });
 
-        window.addEventListener('pointerup', (e) => {
-            if (!dragCtx.active) return;
-            const dropX = e.clientX || dragCtx.lastX;
-            const dropY = e.clientY || dragCtx.lastY;
-            detectHoveredBin(dropX, dropY);
-            finalizeTextCardDrop(dropX, dropY);
-        });
+            const mode = dragCtx.mode;
+            const textPairId = dragCtx.textPairId;
+            const targetBinPairId = dragCtx.hoveredBinPairId;
 
-        window.addEventListener('pointercancel', () => {
             cancelActiveDrag();
-        });
+
+            if (targetBinPairId !== null) {
+                evaluateDropOrTap(mode, textPairId, targetBinPairId);
+            }
+        }
 
         function cancelActiveDrag() {
-            if (!dragCtx.active) return;
-            if (dragCtx.sourceEl) dragCtx.sourceEl.classList.remove('is-dragging-source');
-            if (dragCtx.hoveredBinEl) dragCtx.hoveredBinEl.classList.remove('is-drag-over');
-            if (dragCtx.ghostEl) dragCtx.ghostEl.classList.add('hidden');
+            if (dragCtx.sourceEl) {
+                dragCtx.sourceEl.classList.remove('is-dragging-source');
+            }
+            if (dragCtx.hoveredBinEl) {
+                dragCtx.hoveredBinEl.classList.remove('is-drag-over');
+            }
+            if (dragCtx.ghostEl) {
+                dragCtx.ghostEl.classList.add('hidden');
+                dragCtx.ghostEl.innerHTML = '';
+            }
             dragCtx.active = false;
             dragCtx.sourceEl = null;
             dragCtx.hoveredBinEl = null;
             dragCtx.hoveredBinPairId = null;
+
+            document.removeEventListener('pointermove', onGlobalPointerMove);
+            document.removeEventListener('pointerup', onGlobalPointerUp);
+            document.removeEventListener('pointercancel', cancelActiveDrag);
         }
 
-        function animateBounceBackToSource(sourceEl, fromX, fromY) {
-            if (!sourceEl) return;
-            const targetRect = sourceEl.getBoundingClientRect();
-            const flyer = document.createElement('div');
-            flyer.className = 'fixed top-0 left-0 z-50 pointer-events-none rounded-2xl bg-white shadow-xl border-2 border-rose-500 overflow-hidden';
-            flyer.style.width = `${targetRect.width}px`;
-            flyer.style.height = `${targetRect.height}px`;
-            flyer.innerHTML = sourceEl.innerHTML;
-
-            const startX = fromX - targetRect.width / 2;
-            const startY = fromY - targetRect.height / 2;
-            flyer.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(1.05)`;
-            document.body.appendChild(flyer);
-
-            requestAnimationFrame(() => {
-                flyer.style.transition = 'transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.42s ease';
-                flyer.style.transform = `translate3d(${targetRect.left}px, ${targetRect.top}px, 0) scale(1)`;
-            });
-
-            setTimeout(() => {
-                flyer.remove();
-                sourceEl.classList.remove('is-dragging-source');
-                sourceEl.classList.add('animate-spring-return');
-                setTimeout(() => sourceEl.classList.remove('animate-spring-return'), 460);
-            }, 420);
-        }
-
-        function finalizeTextCardDrop(dropX, dropY) {
-            const { mode, textPairId, sourceEl, ghostEl, hoveredBinEl, hoveredBinPairId } = dragCtx;
-
-            if (hoveredBinEl) hoveredBinEl.classList.remove('is-drag-over');
-            if (ghostEl) ghostEl.classList.add('hidden');
-            dragCtx.active = false;
-            dragCtx.hoveredBinEl = null;
-            dragCtx.hoveredBinPairId = null;
-
-            // ไม่ได้ปล่อยลงบนถังขยะ -> คืนกลับตำแหน่งเดิม
-            if (!hoveredBinPairId) {
-                if (sourceEl) sourceEl.classList.remove('is-dragging-source');
-                return;
-            }
-
-            evaluateBinMatchAttempt(mode, textPairId, hoveredBinPairId, sourceEl, hoveredBinEl, dropX, dropY);
-        }
-
-        // รองรับการแตะเลือกข้อความแล้วแตะถังขยะเพิ่มเติมเผื่อผู้เล่นบางคนถนัดแตะ
         function handleTextTap(mode, textPairId) {
             if (mode !== 'player' || playerState.phase !== 'PLAYING') return;
             if (playerState.matchedPairIds.has(textPairId)) return;
@@ -2765,45 +2823,32 @@
 
             playerState.selectedTapTextPairId = textPairId;
             document.getElementById(`player-text-${textPairId}`)?.classList.add('is-selected-tap');
+            playSound('tick');
         }
 
         function handleBinTap(mode, binPairId) {
             if (mode !== 'player' || playerState.phase !== 'PLAYING') return;
-            if (!playerState.selectedTapTextPairId || playerState.matchedPairIds.has(binPairId)) return;
+            if (playerState.matchedPairIds.has(binPairId)) return;
+            if (!playerState.selectedTapTextPairId) return;
 
             const textPairId = playerState.selectedTapTextPairId;
             playerState.selectedTapTextPairId = null;
-            const sourceEl = document.getElementById(`player-text-${textPairId}`);
-            const binEl = document.querySelector(`#player-sorting-board [data-bin-pair="${binPairId}"]`);
-            const binRect = binEl ? binEl.getBoundingClientRect() : { left: 150, top: 200, width: 100, height: 80 };
+            document.querySelectorAll('#player-sorting-board .draggable-text-card').forEach(el => {
+                el.classList.remove('is-selected-tap');
+            });
 
-            if (sourceEl) {
-                sourceEl.classList.remove('is-selected-tap');
-                sourceEl.classList.add('is-dragging-source');
-            }
-
-            evaluateBinMatchAttempt(
-                'player',
-                textPairId,
-                binPairId,
-                sourceEl,
-                binEl,
-                binRect.left + binRect.width / 2,
-                binRect.top + binRect.height / 2
-            );
+            evaluateDropOrTap('player', textPairId, binPairId);
         }
 
-        function evaluateBinMatchAttempt(mode, textPairId, binPairId, sourceEl, binEl, dropX, dropY) {
+        function evaluateDropOrTap(mode, textPairId, binPairId) {
             if (textPairId === binPairId) {
-                // แยกขยะถูกต้อง! -> ฝาถังขยะปิดลงมา!
                 playSound('match');
-
                 if (mode === 'player') {
                     playerState.matchedPairIds.add(binPairId);
                     playerState.matchedCount = playerState.matchedPairIds.size;
                     document.getElementById('player-progress-count').textContent = `${playerState.matchedCount}/5`;
 
-                    renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', false);
+                    renderSortingBoard('player-sorting-board', playerState.rowsLayout, playerState.matchedPairIds, 'player', 'PLAYING');
 
                     const elapsedSec = Number(((performance.now() - playerState.startTimeMs) / 1000).toFixed(1));
 
@@ -2813,8 +2858,8 @@
                         fireConfetti();
                         document.getElementById('player-drag-hint').classList.add('hidden');
                         document.getElementById('player-matched-banner').classList.remove('hidden');
-                        document.getElementById('player-matched-detail').textContent = `ใช้เวลาไป ${elapsedSec.toFixed(1)} วินาที (พลาด ${playerState.mistakes} ครั้ง)`;
-                        document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-trophy text-amber-300"></i><span>แยกขยะครบทั้ง 5 ถังแล้ว!</span>';
+                        document.getElementById('player-matched-detail').textContent = `ใช้เวลาไป ${elapsedSec.toFixed(1)} วินาที (เด้งออก ${playerState.mistakes} ครั้ง)`;
+                        document.getElementById('player-status-pill').innerHTML = '<i class="fa-solid fa-trophy text-amber-300"></i><span>ปิดฝาครบ 5 ถังแล้ว!</span>';
                     }
 
                     if (playerState.conn && playerState.conn.open) {
@@ -2827,22 +2872,26 @@
                     }
                 } else {
                     simState.matchedPairIds.add(binPairId);
-                    renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', false);
+                    renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', 'PLAYING');
                     if (simState.matchedPairIds.size >= 5) {
                         fireConfetti();
                         showToast('จำลองสำเร็จ: ปิดฝาถังขยะครบทั้ง 5 ประเภทแล้ว!', 'success');
                     }
                 }
             } else {
-                // ผิดถัง! -> สั่นถังขยะ + เสียงเตือน + ข้อความเด้งกลับออกมายังจุดเดิม
                 playSound('wrong');
+                const boardId = mode === 'player' ? 'player-sorting-board' : 'sim-sorting-board';
+                const binEl = document.querySelector(`#${boardId} .bin-drop-zone[data-bin-pair="${binPairId}"]`);
+                const textEl = document.getElementById(`${mode}-text-${textPairId}`);
 
                 if (binEl) {
                     binEl.classList.add('animate-shake', 'border-rose-500');
                     setTimeout(() => binEl.classList.remove('animate-shake', 'border-rose-500'), 450);
                 }
-
-                animateBounceBackToSource(sourceEl, dropX, dropY);
+                if (textEl) {
+                    textEl.classList.add('animate-spring-return', 'border-rose-500');
+                    setTimeout(() => textEl.classList.remove('animate-spring-return', 'border-rose-500'), 480);
+                }
 
                 if (mode === 'player') {
                     playerState.mistakes++;
@@ -2858,34 +2907,40 @@
         }
 
         /* ===================================================================
-           12. BUILT-IN MOBILE SIMULATOR
+           11. BUILT-IN MOBILE SIMULATOR
            =================================================================== */
         function openSimulatorModal() {
             simState.matchedPairIds = new Set();
             simState.rowsLayout = generateRandomizedBoardLayout('').layout;
             openModal('modal-simulator');
-            triggerSimSpinShuffle();
+            resetSimFaceDown();
+        }
+
+        function resetSimFaceDown() {
+            simState.isSpinning = false;
+            simState.matchedPairIds = new Set();
+            renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', 'FACE_DOWN');
         }
 
         function triggerSimSpinShuffle() {
             simState.isSpinning = true;
             simState.matchedPairIds = new Set();
             playSound('spin');
-            renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', true);
+            renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', 'SPINNING');
 
             setTimeout(() => {
                 simState.rowsLayout = generateRandomizedBoardLayout('').layout;
-                renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', true);
-            }, 600);
+                renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', 'SPINNING');
+            }, 650);
 
             setTimeout(() => {
                 simState.isSpinning = false;
-                renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', false);
-            }, 1250);
+                renderSortingBoard('sim-sorting-board', simState.rowsLayout, simState.matchedPairIds, 'sim', 'PLAYING');
+            }, 1400);
         }
 
         /* ===================================================================
-           13. CONFETTI CELEBRATION EFFECT
+           12. CONFETTI CELEBRATION EFFECT
            =================================================================== */
         function fireConfetti() {
             const canvas = document.getElementById('confetti-canvas');
@@ -2894,7 +2949,7 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const colors = ['#72934C', '#F7941D', '#1D4ED8', '#0D9488', '#EAB308', '#DC2626'];
+            const colors = ['#B71C1C', '#1D4ED8', '#0D9488', '#EAB308', '#16A34A', '#FFFFFF'];
             const pieces = Array.from({ length: 90 }, () => ({
                 x: Math.random() * canvas.width,
                 y: -20 - Math.random() * canvas.height * 0.4,
@@ -2932,7 +2987,7 @@
         }
 
         /* ===================================================================
-           14. INITIALIZATION ON PAGE LOAD (AUTO-JOIN VIA QR CODE ?room=XXXX)
+           13. INITIALIZATION ON PAGE LOAD (AUTO-JOIN VIA QR CODE ?room=XXXX)
            =================================================================== */
         window.addEventListener('DOMContentLoaded', () => {
             renderAnswerKeyModal();
