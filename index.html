@@ -683,6 +683,34 @@
                 </button>
             </div>
             <div class="p-6 overflow-y-auto space-y-5 text-sm text-[#2B2825]">
+                <div>
+                    <h4 class="font-bold text-neutral-900 text-base mb-1">1. โครงสร้างไฟล์บน GitHub (วางไว้ในหน้าหลักเดียวกันทั้งหมด)</h4>
+                    <pre class="bg-[#23201E] text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto font-mono">waste_sorting/
+├── index.html          (ไฟล์โค้ดเกมแยกขยะนี้)
+├── pic1.jpg            (คู่ที่ 1: ถังขยะทั่วไป - สีน้ำเงิน)
+├── pic2.jpg            (คู่ที่ 1: ข้อความ ขยะทั่วไป)
+├── pic3.jpg            (คู่ที่ 2: ถังขยะเปียก - สีเขียว)
+├── pic4.jpg            (คู่ที่ 2: ข้อความ ขยะเปียก)
+├── pic5.jpg            (คู่ที่ 3: ถังขยะรีไซเคิล - สีเหลือง)
+├── pic6.jpg            (คู่ที่ 3: ข้อความ ขยะรีไซเคิล)
+├── pic7.jpg            (คู่ที่ 4: ถังขยะอันตราย - สีแดง)
+├── pic8.jpg            (คู่ที่ 4: ข้อความ ขยะอันตราย)
+├── pic9.jpg            (คู่ที่ 5: ถังแยกของเหลว - สีขาว)
+└── pic10.jpg           (คู่ที่ 5: ข้อความ แยกของเหลว)</pre>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-neutral-900 text-base mb-1">2. ขั้นตอนการเปิดใช้งาน GitHub Pages</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 ml-1">
+                        <li>อัปโหลดไฟล์ <code class="bg-neutral-100 px-1.5 py-0.5 rounded font-mono text-xs">index.html</code> และรูปภาพ <code class="bg-neutral-100 px-1.5 py-0.5 rounded font-mono text-xs">pic1.jpg</code> ถึง <code class="bg-neutral-100 px-1.5 py-0.5 rounded font-mono text-xs">pic10.jpg</code> ไว้ในหน้าหลัก (Root) ของ Repository</li>
+                        <li>ไปที่แท็บ <strong>Settings</strong> &rarr; เมนู <strong>Pages</strong> เลือก Branch เป็น <strong>main</strong> โฟลเดอร์ <strong>/ (root)</strong> แล้วกด <strong>Save</strong></li>
+                        <li>รอประมาณ 1–2 นาที แล้วกด <strong>Ctrl + F5</strong> เพื่อรีเฟรชหน้าเว็บ</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal 3: Built-in Mobile Simulator (Test Spin + Drag & Drop on 1 Device) -->
     <div id="modal-simulator" class="hidden fixed inset-0 z-50 bg-[#1F1D1B]/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#2B2825] text-white rounded-[2rem] border-8 border-neutral-700 w-full max-w-[420px] max-h-[92vh] shadow-2xl overflow-hidden flex flex-col">
